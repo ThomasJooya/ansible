@@ -1,6 +1,6 @@
 - name: required libraries for brave
   become: true
-  apt:
+  ansible.builtin.apt:
     name: ["curl", "apt-transport-https"]
   tags:
     - brave
@@ -20,7 +20,7 @@
     - install
 - name: Brave Browser apt installation
   become: true
-  apt:
+  ansible.builtin.apt:
     update_cache: yes
     name: brave-browser
   tags:

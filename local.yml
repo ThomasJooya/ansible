@@ -2,7 +2,7 @@
   vars:
     source_key: "./.ssh/id_rsa"
     dest_key: "{{ lookup('env', 'HOME') }}/.ssh/id_rsa"
-    personal: "{{ lookup('env', 'HOME') }}/personal"
+    personal: ~/personal
   pre_tasks:
   - name: Update Apt
     become: true
@@ -13,19 +13,15 @@
     tags:
       - install
       - core
-  tasks:
-    - include: tasks/ssh.yml
-    - include: tasks/git-setup.yml
-    - include: tasks/core-setup.yml
-    - include: tasks/node-setup.yml
-    - include: tasks/npm-packages.yml
-    - include: tasks/zsh-setup.yml
-    - include: tasks/slack-setup.yml
-    - include: tasks/personal-projects.yml
-    - include: tasks/nvim-setup.yml
-    - include: tasks/brave.yml
-    - include: tasks/debugger.yml
-    - include: tasks/dotfiles.yml
-    - include: tasks/productivity-tools.yml
-    - include: tasks/lsp.yml
 
+  - name: Apply tags to tasks within included file
+    ansible.builtin.include_tasks: "{{item}}"
+    loop:
+      #- tasks/core-setup.yml
+      #- tasks/git-setup.yml
+      #- tasks/nvim-setup.yml
+      #- tasks/brave.yml
+      #- tasks/productivity-tools.yml
+      - tasks/lsp.yml
+      #- tasks/zsh-setup.yml
+      #- tasks/wezterm.yml

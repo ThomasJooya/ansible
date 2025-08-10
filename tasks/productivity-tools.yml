@@ -1,6 +1,6 @@
 - name: kdenlive ppa (ppa:kdenlive/kdenlive-stable)
   become: true
-  apt_repository:
+  ansible.builtin.apt_repository:
    repo: ppa:kdenlive/kdenlive-stable
    state: present
    update_cache: True
@@ -8,19 +8,19 @@
     - install
     - productivity
 
-- name: shutter ppa (ppa:linuxuprising/shutter)
-  become: true
-  apt_repository:
-   repo: ppa:linuxuprising/shutter
-   state: present
-   update_cache: True
-  tags:
-    - install
-    - productivity
+      #- name: shutter ppa (ppa:linuxuprising/shutter)
+      #  become: true
+      #  ansible.builtin.apt_repository:
+      #   repo: ppa:linuxuprising/shutter
+      #   state: present
+      #   update_cache: True
+      #  tags:
+      #    - install
+      #    - productivity
 
 - name: Install packages
   become: true
-  apt:
+  ansible.builtin.apt:
     name: [ "tmux", "wireshark", "fzf", "kdenlive", "gimp", "xclip", "screenkey", "tldr", "ripgrep", "shutter" ]
   tags:
     - install

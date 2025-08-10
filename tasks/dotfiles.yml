@@ -1,12 +1,12 @@
 - name: Installing stow
-  apt: name=stow
+  ansible.builtin.apt: name=stow
   tags:
     - install
     - dotfiles
     - stow
 - name: Cloning .dotfiles
   ansible.builtin.git:
-    repo: 'git@github.com:ThePrimeagen/.dotfiles.git'
+    repo: 'git@github.com:ThomasJooya/.dotfiles.git'
     dest: "{{ lookup('env', 'HOME') }}/.dotfiles"
     recursive: yes
     update: yes

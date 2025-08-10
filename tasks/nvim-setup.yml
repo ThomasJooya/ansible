@@ -30,7 +30,7 @@
     - neovim
 - name: Neovim Plugin Development 1
   become: true
-  apt: name=luarocks
+  ansible.builtin.apt: name=luarocks
   tags:
     - install
     - neovim
